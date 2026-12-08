@@ -8,17 +8,18 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Eropuyt">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#2f6496">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px system-ui,sans-serif;background:#2f6496;color:#fff;text-align:center}img{width:96px;border-radius:22px}a{color:#fff;font-weight:700}</style>
 </head>
 <body>
-<div><img src="icon-192.png" alt=""><p>Eropuyt openen…</p><p><a id="go" href="https://claude.ai/artifact/NCxHvV7YznZLMuGadCrTjD">Tik hier als het niet vanzelf opent</a></p></div>
+<div><img src="icon-192.png" alt=""><p>Zet Eropuyt op je startscherm via het menu van je browser.</p><p><a id="go" href="https://claude.ai/artifact/NCxHvV7YznZLMuGadCrTjD">Of open de app nu</a></p></div>
 <script>
-// Eerste bezoek: blijf staan zodat je het icoon op je startscherm kunt zetten.
-// Daarna (vanaf het icoon) meteen doorsturen naar de app.
-var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-var seen=false;try{seen=localStorage.getItem('eropuyt-seen')==='1';localStorage.setItem('eropuyt-seen','1')}catch(e){}
-if(standalone||seen||location.hash==='#go')location.replace(document.getElementById('go').href);
+// Alleen doorsturen als de pagina vanaf het startscherm-icoon opent (of met #go).
+// In de gewone browser blijft ze staan, zodat je het icoon kunt toevoegen.
+var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(standalone||location.hash==='#go')location.replace(document.getElementById('go').href);
 </script>
 </body>
 </html>
